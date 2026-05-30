@@ -1,0 +1,242 @@
+﻿<Window x:Class="CyberSecurityChatbot_P2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CyberBot - Cybersecurity Assistant"
+        Height="850" Width="1000"
+        Background="#0D1117"
+        Loaded="Window_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Row 0: Header -->
+            <RowDefinition Height="Auto"/>
+            <!-- Row 1: ASCII Art -->
+            <RowDefinition Height="Auto"/>
+            <!-- Row 2: Topic Buttons -->
+            <RowDefinition Height="*"/>
+            <!-- Row 3: Chat Area -->
+            <RowDefinition Height="Auto"/>
+            <!-- Row 4: Input Bar -->
+            <RowDefinition Height="Auto"/>
+            <!-- Row 5: Status Bar -->
+        </Grid.RowDefinitions>
+
+        <!-- ==================== ROW 0: HEADER ==================== -->
+        <Border Grid.Row="0" Background="#161B22" BorderBrush="#00FF9C"
+                BorderThickness="0,0,0,2" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="12" Height="12" Fill="#00FF9C" Margin="0,0,10,0"/>
+                    <TextBlock Text="CYBER BOT"
+                               Foreground="#00FF9C" FontSize="20"
+                               FontWeight="Bold" FontFamily="Consolas"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="  |  Cybersecurity Assistant"
+                               Foreground="#8B949E" FontSize="13"
+                               FontFamily="Consolas" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock x:Name="TxtUserLabel" Grid.Column="1"
+                           Text="" Foreground="#00FF9C"
+                           FontSize="13" FontFamily="Consolas"
+                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+            </Grid>
+        </Border>
+
+        <!-- ==================== ROW 1: ASCII ART ==================== -->
+        <Border Grid.Row="1" Background="#0D1117"
+                BorderBrush="#1C2333" BorderThickness="0,0,0,1"
+                Padding="10,12">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock FontFamily="Consolas" FontSize="13"
+                           Foreground="#00FF9C" TextAlignment="Center"
+                           Text="  ██████╗██╗   ██╗██████╗ ███████╗██████╗     ██████╗  ██████╗ ████████╗"/>
+                <TextBlock FontFamily="Consolas" FontSize="13"
+                           Foreground="#00FF9C" TextAlignment="Center"
+                           Text=" ██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗    ██╔══██╗██╔═══██╗╚══██╔══╝"/>
+                <TextBlock FontFamily="Consolas" FontSize="13"
+                           Foreground="#00FF9C" TextAlignment="Center"
+                           Text=" ██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝    ██████╔╝██║   ██║   ██║"/>
+                <TextBlock FontFamily="Consolas" FontSize="13"
+                           Foreground="#00FF9C" TextAlignment="Center"
+                           Text=" ██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗    ██╔══██╗██║   ██║   ██║"/>
+                <TextBlock FontFamily="Consolas" FontSize="13"
+                           Foreground="#00FF9C" TextAlignment="Center"
+                           Text=" ╚██████╗   ██║   ██████╔╝███████╗██║  ██║    ██████╔╝╚██████╔╝   ██║"/>
+                <TextBlock FontFamily="Consolas" FontSize="13"
+                           Foreground="#00FF9C" TextAlignment="Center"
+                           Text="  ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝    ╚═════╝  ╚═════╝    ╚═╝"/>
+                <TextBlock FontFamily="Consolas" FontSize="11"
+                           Foreground="#484F58" TextAlignment="Center"
+                           Margin="0,6,0,0"
+                           Text="— Your Cybersecurity Awareness Assistant —"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== ROW 2: TOPIC BUTTONS ==================== -->
+        <Border Grid.Row="2" Background="#161B22"
+                BorderBrush="#00FF9C" BorderThickness="0,0,0,2"
+                Padding="10,8">
+            <StackPanel>
+
+                <!-- Section label -->
+                <TextBlock Text="[ QUICK TOPICS ]"
+                           Foreground="#484F58" FontSize="10"
+                           FontFamily="Consolas" FontWeight="Bold"
+                           Margin="0,0,0,6"/>
+
+                <!-- Button rows -->
+                <WrapPanel Orientation="Horizontal">
+
+                    <!-- Cybersecurity topic buttons -->
+                    <Button Content="password"    Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="phishing"    Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="privacy"     Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="malware"     Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="virus"       Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="ransomware"  Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="wifi"        Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="2fa"         Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="firewall"    Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="encryption"  Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="scam"        Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="update"      Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+                    <Button Content="hacker"      Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#1C2333" Foreground="#00FF9C"
+                            BorderBrush="#00FF9C" BorderThickness="1"
+                            Cursor="Hand" Click="TopicButton_Click"/>
+
+                    <!-- Separator label -->
+                    <TextBlock Text=" | " Foreground="#484F58"
+                               FontSize="18" VerticalAlignment="Center" Margin="4,0"/>
+
+                    <!-- Clear button styled differently in red -->
+                    <Button Content="Clear Chat"  Margin="3" Padding="10,5" FontWeight="Bold"
+                            FontSize="11" Background="#3D1010" Foreground="#FF7B72"
+                            BorderBrush="#FF7B72" BorderThickness="1"
+                            Cursor="Hand" Click="BtnClear_Click"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== ROW 3: CHAT AREA ==================== -->
+        <Border Grid.Row="3" Background="#0D1117"
+                BorderBrush="#1C2333" BorderThickness="1,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Chat section label -->
+                <Border Grid.Row="0" Background="#0D1117" Padding="12,6">
+                    <TextBlock Text="[ CONVERSATION ]"
+                               Foreground="#484F58" FontSize="10"
+                               FontFamily="Consolas" FontWeight="Bold"/>
+                </Border>
+
+                <ScrollViewer x:Name="ChatScroller" Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              Padding="12,4,12,8">
+                    <StackPanel x:Name="ChatPanel"/>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- ==================== ROW 4: INPUT BAR ==================== -->
+        <Border Grid.Row="4" Background="#161B22"
+                BorderBrush="#00FF9C" BorderThickness="0,2,0,0"
+                Padding="12,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Input label -->
+                <TextBlock Grid.Column="0" Text="YOU ▶ "
+                           Foreground="#00FF9C" FontFamily="Consolas"
+                           FontSize="13" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+
+                <TextBox x:Name="TxtInput" Grid.Column="1"
+                         Background="#1C2333" Foreground="#E6EDF3"
+                         CaretBrush="#00FF9C"
+                         FontSize="13" Padding="10,7"
+                         BorderBrush="#30363D" BorderThickness="1"
+                         KeyDown="TxtInput_KeyDown"/>
+
+                <Button Grid.Column="2" Content="  Send ▶  "
+                        Background="#00FF9C" Foreground="#0D1117"
+                        FontWeight="Bold" FontSize="13"
+                        Padding="14,7" Margin="10,0,0,0"
+                        BorderThickness="0" Cursor="Hand"
+                        Click="BtnSend_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- ==================== ROW 5: STATUS BAR ==================== -->
+        <Border Grid.Row="5" Background="#010409"
+                BorderBrush="#1C2333" BorderThickness="0,1,0,0"
+                Padding="12,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="TxtStatus" Grid.Column="0"
+                           Text="Type a message or click a topic button above."
+                           Foreground="#484F58" FontSize="11"
+                           FontFamily="Consolas"/>
+                <TextBlock Grid.Column="1"
+                           Text="CyberBot v2.0"
+                           Foreground="#1C2333" FontSize="11"
+                           FontFamily="Consolas"/>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>
